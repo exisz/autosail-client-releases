@@ -8,7 +8,7 @@ existing=subprocess.run(['gh','release','view',tag,'-R',repo,'--json','isDraft,a
 if mode=='publish':
  if existing.returncode:raise SystemExit('Build the draft first')
  release=json.loads(existing.stdout)
- required={'AutoSail-windows-x64.msi','windows-x64.json','windows-x64.sig','AutoSail-macos-arm64.dmg','AutoSail-linux-x64.deb','AutoSail-linux-x64.AppImage','build-info.json','SHA256SUMS'}
+ required={'AutoSail-windows-x64.msi','windows-x64.json','windows-x64.sig','build-info.json','SHA256SUMS'}
  if not required.issubset({a['name'] for a in release['assets']}):raise SystemExit('Incomplete draft')
  if not release['isDraft']:print('Already published');raise SystemExit(0)
  subprocess.run(['gh','release','edit',tag,'-R',repo,'--draft=false','--prerelease=false','--latest'],check=True)
@@ -28,5 +28,5 @@ else:
  if info['version']!=v or info['channel']!='release':raise SystemExit('Invalid build provenance')
  source=info['commit']
  if not re.fullmatch(r'[a-f0-9]{40}',source):raise SystemExit('Invalid source commit')
- notes=Path('notes.md');notes.write_text(f'Built from exisz/autosail-client commit `{source}` by GitHub Actions.\n\nWindows x64: signed update manifest and MSI. macOS Apple Silicon: ad-hoc signed, not notarized. Linux x64: deb and AppImage. Windows publisher Authenticode is not configured.\n\nUse **Settings → Check for updates** in Windows, or download the installer for your platform.\n\nBuild provenance and SHA256SUMS are attached. This is a build result, not a claim of physical payment testing.\n')
+ notes=Path('notes.md');notes.write_text(f'Built from exisz/autosail-client commit `{source}` by GitHub Actions.\n\nWindows x64: signed update manifest and MSI. macOS and Linux builds are paused. Windows publisher Authenticode is not configured.\n\nUse **Settings → Check for updates** in Windows, or download the installer for your platform.\n\nBuild provenance and SHA256SUMS are attached. This is a build result, not a claim of physical payment testing.\n')
  subprocess.run(['gh','release','create',tag,'-R',repo,'--target','main','--draft','--title','AutoSail Client '+v,'--notes-file',str(notes),*paths],check=True)
