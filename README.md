@@ -1,8 +1,10 @@
-# AutoSail Client downloads
+# AutoSail legacy downloads
 
-Desktop bridge installers for AutoSail. Download the latest release from Releases.
+New Windows updates are published directly by the source repository CI to the
+existing Cloudflare CDN. This repository no longer builds, receives or publishes
+packages.
 
-The bridge computer must be on the same local network as the card terminal.
-Multiple clients may remain signed in; select one primary bridge per store.
+Stable update manifest: https://artifacts.unitedrobotics.app/autosail/channels/stable.json
 
-Matching source snapshots and AGPL-3.0 license are included with releases.
+Previously published GitHub installers remain available for migration and
+historical reference. Source and release instructions: exisz/autosail-client.
